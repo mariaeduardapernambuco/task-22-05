@@ -1,84 +1,89 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import { Feather, AntDesign } from '@expo/vector-icons';
-import { TaskItem as TaskType } from '../utils/handle-api';
+import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { Task } from '../types/task';
 
-// TODO (Zustand): Mantenha apenas a prop 'task'. Remova 'updateMode' e 'deleteTask'
-interface TaskItemProps {
-  task: TaskType;
-  updateMode: () => void;
-  deleteTask: () => void;
+interface Props {
+  task: Task;
+  onToggle: () => void;
+  onDelete: () => void;
+  onPress: () => void;
 }
 
-// TODO (Zustand): Importe o useTaskStore e pegue as actions de atualizar e deletar diretamente da store
-const TaskItem: React.FC<TaskItemProps> = ({ task, updateMode, deleteTask }) => {
-  const isOverdue = task.dueDate && new Date(task.dueDate) < new Date(new Date().setHours(0, 0, 0, 0));
-
+export function TaskItem({ task, onToggle, onDelete, onPress }: Props) {
   return (
-    <View style={styles.task}>
-      <View style={styles.contentContainer}>
-        <Text style={[styles.text, !!task.completed && styles.textCompleted]}>
-          {task.text}
+    <TouchableOpacity style={styles.card} onPress={onPress}>
+      <TouchableOpacity
+        style={[styles.checkbox, task.completed && styles.checked]}
+        onPress={onToggle}
+      >
+        {task.completed && <Text style={styles.checkmark}>✓</Text>}
+      </TouchableOpacity>
+
+      <View style={styles.content}>
+        <Text style={[styles.title, task.completed && styles.titleDone]}>
+          {task.title}
         </Text>
-        {task.dueDate && (
-          <Text style={[styles.dateText, isOverdue ? styles.dateOverdue : styles.dateOnTime]}>
-            Até: {new Date(task.dueDate).toLocaleDateString()}
+        {task.description && (
+          <Text style={styles.desc} numberOfLines={1}>
+            {task.description}
           </Text>
         )}
       </View>
-      <View style={styles.icons}>
-        <TouchableOpacity onPress={updateMode} accessibilityRole="button">
-          <Feather name="edit" size={20} color="#fff" style={styles.icon} />
-        </TouchableOpacity>
-        <TouchableOpacity onPress={deleteTask} accessibilityRole="button">
-          <AntDesign name="delete" size={20} color="#fff" style={styles.icon} />
-        </TouchableOpacity>
-      </View>
-    </View>
+
+      <TouchableOpacity onPress={onDelete}>
+        <Text style={styles.delete}>🗑️</Text>
+      </TouchableOpacity>
+    </TouchableOpacity>
   );
-};
+}
 
 const styles = StyleSheet.create({
-  task: {
-    backgroundColor: '#000',
-    paddingVertical: 14,
-    paddingHorizontal: 20,
-    borderRadius: 8,
-    marginTop: 12,
+  card: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    backgroundColor: '#fff',
+    marginHorizontal: 16,
+    marginVertical: 4,
+    padding: 16,
+    borderRadius: 8,
+    elevation: 2,
   },
-  contentContainer: {
-    flex: 1,
-    marginRight: 10,
+  checkbox: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 2,
+    borderColor: '#4CAF50',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
   },
-  text: {
+  checked: {
+    backgroundColor: '#4CAF50',
+  },
+  checkmark: {
     color: '#fff',
-    fontSize: 16,
-  },
-  textCompleted: {
-    textDecorationLine: 'line-through',
-    color: '#aaa',
-  },
-  dateText: {
-    fontSize: 12,
-    marginTop: 4,
+    fontSize: 14,
     fontWeight: 'bold',
   },
-  dateOverdue: {
-    color: '#e53935',
+  content: {
+    flex: 1,
   },
-  dateOnTime: {
-    color: '#43a047',
+  title: {
+    fontSize: 16,
+    fontWeight: '500',
   },
-  icons: {
-    flexDirection: 'row',
-    gap: 16,
+  titleDone: {
+    textDecorationLine: 'line-through',
+    color: '#999',
   },
-  icon: {
-    padding: 2,
+  desc: {
+    fontSize: 13,
+    color: '#666',
+    marginTop: 4,
+  },
+  delete: {
+    fontSize: 18,
+    paddingLeft: 8,
   },
 });
-
-export default TaskItem;

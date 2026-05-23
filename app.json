@@ -1,35 +1,37 @@
 {
   "expo": {
-    "name": "tasks-app-expo",
-    "slug": "tasks-app-renan",
+    "name": "Tasks App",
+    "slug": "tasks-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
+    "scheme": "tasksapp",
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#4CAF50"
     },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.renan.tasksapp"
+      "bundleIdentifier": "com.yourcompany.tasksapp"
     },
     "android": {
-      "package": "com.renan.tasksapp",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#4CAF50"
       },
-      "predictiveBackGestureEnabled": false
+      "package": "com.yourcompany.tasksapp"
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
     },
     "plugins": [
-      "@react-native-community/datetimepicker"
+      "expo-router"
     ]
   }
 }
